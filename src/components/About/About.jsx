@@ -1,42 +1,36 @@
-import React from 'react';
+import portrait from '../../assets/Passport.png';
 import './About.css';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { defaultContent } from '../../data/defaultContent';
+import PortableText from '../PortableText/PortableText';
 
-const About = () => {
+const About = ({
+  settings = defaultContent.settings,
+  stats = defaultContent.stats,
+}) => {
   const [ref, isVisible] = useScrollReveal({ once: true });
-
-  const stats = [
-    { value: '2', label: 'Publications' },
-    { value: '500+', label: 'Problems Solved' },
-    { value: '71', label: 'ICPC Rank' },
-    { value: '10+', label: 'AI Agents' },
-  ];
+  const about = settings.about || defaultContent.settings.about;
+  const title = settings.sectionTitles?.about || defaultContent.settings.sectionTitles.about;
 
   return (
     <section id="about" className={`about reveal ${isVisible ? 'is-visible' : ''}`} ref={ref}>
       <div className="container">
-        <h2 className="section-title">About Me</h2>
+        <h2 className="section-title">{title}</h2>
         <div className="about-grid">
+          <div className="about-portrait">
+            <img src={portrait} alt={settings.hero?.eyebrow || 'Silaparasetti Lohith'} />
+          </div>
           <div className="about-bio">
-            <p>
-              I am an AI/ML Engineer specializing in agentic systems and multi-agent pipelines. 
-              With a strong foundation in competitive programming (ICPC Rank 71), I bridge the gap 
-              between algorithmic efficiency and cutting-edge artificial intelligence.
-            </p>
-            <p>
-              My research, published in <strong>Scientific Reports (Nature Portfolio)</strong> and <strong>IEEE</strong>, 
-              focuses on task scheduling and resource optimization in heterogeneous cloud environments. 
-              I have architected over 10 specialized AI agents using state-of-the-art frameworks like AutoGen and LangGraph.
-            </p>
+            <PortableText value={about.body} />
           </div>
-          <div className="about-stats">
-            {stats.map((stat, i) => (
-              <div key={i} className="glass-card stat-card">
-                <h3>{stat.value}</h3>
-                <p>{stat.label}</p>
-              </div>
-            ))}
-          </div>
+        </div>
+        <div className="about-stats">
+          {stats.map((stat, i) => (
+            <div key={i} className="stat-card">
+              <h3>{stat.value}</h3>
+              <p>{stat.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

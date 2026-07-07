@@ -1,11 +1,11 @@
 .projects {
-  padding: 100px 0;
+  padding: 80px 0;
 }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 1.5rem;
 }
 
 .project-card {
@@ -15,57 +15,124 @@
 }
 
 .project-icon {
-  width: 60px;
-  height: 60px;
-  background: rgba(0, 240, 255, 0.1);
-  border-radius: 15px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-control);
+  background: var(--glass-bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gloss);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.project-card:hover .project-icon {
+  background: rgba(88, 166, 255, 0.16);
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 22px rgba(31, 111, 235, 0.16);
+}
+
+.project-card:hover .project-icon::before {
+  opacity: 1;
 }
 
 .project-icon i {
-  font-size: 1.8rem;
-  color: var(--accent);
+  font-size: 1.3rem;
+  color: var(--ink);
 }
 
 .project-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 0.85rem;
+  color: var(--ink);
+  letter-spacing: 0;
 }
 
 .project-desc {
-  color: var(--text-secondary);
+  color: var(--muted);
   margin-bottom: 1.5rem;
   font-size: 1rem;
+  line-height: 1.65;
 }
 
 .project-highlights {
   flex-grow: 1;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   padding-left: 1.2rem;
 }
 
 .project-highlights li {
-  color: var(--text-secondary);
+  color: var(--muted);
   margin-bottom: 0.5rem;
   list-style-type: disc;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .project-tags {
   display: flex;
-  gap: 0.8rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
+@media (max-width: 1024px) {
+  .projects {
+    padding: 64px 0;
+  }
+
+  .project-card {
+    padding: 2rem;
+  }
+}
+
 @media (max-width: 768px) {
+  .projects {
+    padding: 52px 0;
+  }
   .projects-grid {
     grid-template-columns: 1fr;
   }
   .project-card {
-    padding: 1.5rem;
+    padding: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects {
+    padding: 44px 0;
+  }
+
+  .projects-grid {
+    gap: 1rem;
+  }
+
+  .project-card {
+    padding: 1.35rem;
+  }
+
+  .project-card h3 {
+    font-size: 1.35rem;
+  }
+
+  .project-desc,
+  .project-highlights li {
+    font-size: 0.92rem;
   }
 }

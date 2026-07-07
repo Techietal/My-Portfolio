@@ -1,7 +1,3 @@
-import React, { useState, useEffect } from 'react';
-import Loader from './components/Loader/Loader';
-import Background from './components/Background/Background';
-import Cursor from './components/Cursor/Cursor';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
@@ -12,36 +8,53 @@ import Skills from './components/Skills/Skills';
 import Achievements from './components/Achievements/Achievements';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
+import { useSiteContent } from './hooks/useSiteContent';
+import { useEffect } from 'react';
 import './index.css';
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  const content = useSiteContent();
+  const { settings } = content;
 
   useEffect(() => {
-    if (loading) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
+    const setMeta = (attribute, key, value) => {
+      if (value == null) return;
+
+      let element = document.querySelector(`meta[${attribute}="${key}"]`);
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
+
+      element.setAttribute('content', value);
+    };
+
+    if (settings.siteTitle) {
+      document.title = settings.siteTitle;
     }
-  }, [loading]);
+
+    setMeta('name', 'description', settings.metaDescription);
+    setMeta('property', 'og:title', settings.ogTitle || settings.siteTitle);
+    setMeta('property', 'og:description', settings.ogDescription || settings.metaDescription);
+    setMeta('property', 'twitter:title', settings.twitterTitle || settings.siteTitle);
+    setMeta('property', 'twitter:description', settings.twitterDescription || settings.metaDescription);
+  }, [settings]);
 
   return (
     <div className="app">
-      {loading && <Loader onFinished={() => setLoading(false)} />}
-      <Background />
-      <Cursor />
-      <Navbar />
+      <Navbar settings={settings} />
       <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Publications />
-        <Skills />
-        <Achievements />
-        <Contact />
+        <Hero settings={settings} />
+        <About settings={settings} stats={content.stats} />
+        <Experience experiences={content.experiences} title={settings.sectionTitles.experience} />
+        <Projects projects={content.projects} title={settings.sectionTitles.projects} />
+        <Publications publications={content.publications} settings={settings} title={settings.sectionTitles.publications} />
+        <Skills skillGroups={content.skillGroups} title={settings.sectionTitles.skills} />
+        <Achievements achievements={content.achievements} title={settings.sectionTitles.achievements} />
+        <Contact settings={settings} />
       </main>
-      <Footer />
+      <Footer settings={settings} />
     </div>
   );
 }

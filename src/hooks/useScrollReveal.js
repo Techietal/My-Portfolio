@@ -1,6 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 
-export const useScrollReveal = (options = {}) => {
+export const useScrollReveal = ({
+  once = false,
+  root = null,
+  rootMargin = '0px',
+  threshold = 0.1,
+} = {}) => {
   const [isVisible, setIsVisible] = useState(false);
   const elementRef = useRef(null);
 
@@ -8,13 +13,14 @@ export const useScrollReveal = (options = {}) => {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setIsVisible(true);
-        if (options.once) observer.unobserve(entry.target);
-      } else if (!options.once) {
+        if (once) observer.unobserve(entry.target);
+      } else if (!once) {
         setIsVisible(false);
       }
     }, {
-      threshold: 0.1,
-      ...options
+      root,
+      rootMargin,
+      threshold,
     });
 
     const currentElement = elementRef.current;
@@ -27,7 +33,7 @@ export const useScrollReveal = (options = {}) => {
         observer.unobserve(currentElement);
       }
     };
-  }, [options.once]);
+  }, [once, root, rootMargin, threshold]);
 
   return [elementRef, isVisible];
 };

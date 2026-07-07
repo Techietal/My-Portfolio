@@ -1,20 +1,29 @@
-import React from 'react';
 import './Footer.css';
+import { defaultContent } from '../../data/defaultContent';
+import { externalLinkProps } from '../../utils/linkProps';
 
-const Footer = () => {
+const Footer = ({ settings = defaultContent.settings }) => {
+  const logo = settings.logo || defaultContent.settings.logo;
+  const socialLinks = (settings.socialLinks ?? defaultContent.settings.socialLinks)
+    .filter((link) => link.showInFooter !== false);
+  const copyrightTemplate =
+    settings.footer?.copyrightTemplate || defaultContent.settings.footer.copyrightTemplate;
+
   return (
     <footer className="footer">
       <div className="container footer-content">
         <div className="footer-logo">
-          SL<span>.</span>
+          {logo.text}<span>{logo.accent}</span>
         </div>
         <p className="copyright">
-          © {new Date().getFullYear()} Silaparasetti Lohith. All rights reserved.
+          {copyrightTemplate.replace('{year}', new Date().getFullYear())}
         </p>
         <div className="footer-socials">
-          <a href="https://github.com/Techietal" target="_blank" rel="noreferrer"><i className="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/lohith-silaparasetti-232166260/" target="_blank" rel="noreferrer"><i className="fab fa-linkedin"></i></a>
-          <a href="mailto:lohith.its@gmail.com"><i className="fas fa-envelope"></i></a>
+          {socialLinks.map((link) => (
+            <a key={`${link.label}-${link.href}`} href={link.href} aria-label={link.label} {...externalLinkProps(link.href)}>
+              <i className={link.iconClass}></i>
+            </a>
+          ))}
         </div>
       </div>
     </footer>

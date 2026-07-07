@@ -1,18 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { defaultContent } from '../../data/defaultContent';
 import './Hero.css';
 
-const Hero = () => {
+const getArticle = (role) => (/^[AEIOU]/.test(role) ? 'an' : 'a');
+const withArticle = (prefix, role, useArticle) =>
+  [prefix, useArticle ? getArticle(role) : null].filter(Boolean).join(' ');
+
+const Hero = ({ settings = defaultContent.settings }) => {
+  const hero = settings.hero || defaultContent.settings.hero;
+  const roles = hero.roles?.length ? hero.roles : defaultContent.settings.hero.roles;
+  const rolePrefix = hero.rolePrefix || defaultContent.settings.hero.rolePrefix;
   const [text, setText] = useState('');
   const [roleIndex, setRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const roles = ["AI/ML Engineer", "Agentic Systems Builder", "Competitive Programmer"];
   const typingSpeed = 150;
   const deletingSpeed = 100;
   const pauseTime = 2000;
 
   useEffect(() => {
     const handleTyping = () => {
-      const currentRole = roles[roleIndex];
+      const currentRole = roles[roleIndex] || roles[0] || '';
       if (isDeleting) {
         setText(currentRole.substring(0, text.length - 1));
         if (text === '') {
@@ -29,34 +36,38 @@ const Hero = () => {
 
     const timer = setTimeout(handleTyping, isDeleting ? deletingSpeed : typingSpeed);
     return () => clearTimeout(timer);
-  }, [text, isDeleting, roleIndex]);
+  }, [text, isDeleting, roleIndex, roles]);
 
-  // Determine if we should use 'a' or 'an' based on the first letter of the current role
-  const currentRole = roles[roleIndex];
-  const article = /^[AEIOU]/.test(currentRole) ? 'an' : 'a';
+  const currentRole = roles[roleIndex] || roles[0] || '';
+  const roleIntro = withArticle(rolePrefix, currentRole, hero.useRoleArticle !== false);
 
   return (
     <section id="hero" className="hero">
       <div className="container hero-content">
-        <h2 className="hero-subtitle">Silaparasetti Lohith</h2>
+        <h2 className="hero-subtitle">{hero.eyebrow}</h2>
         <h1 className="hero-title">
-          I'm {article} <span className="role-text">{text}</span>
-          <span className="cursor">|</span>
+          <span className="hero-title-live">
+            {roleIntro} <span className="role-text">{text}</span>
+            <span className="cursor">|</span>
+          </span>
+          <span className="hero-title-measure" aria-hidden="true">
+            {roles.map((role) => (
+              <span className="hero-title-measure-line" key={role}>
+                {withArticle(rolePrefix, role, hero.useRoleArticle !== false)} <span className="role-text">{role}</span>
+                <span className="cursor">|</span>
+              </span>
+            ))}
+          </span>
         </h1>
-        <p className="hero-description">
-          Published researcher · ICPC Rank 71 · Agent Builder. 
-          Specializing in AI/ML and agentic systems with research in Nature Portfolio and IEEE.
-        </p>
+        <p className="hero-description">{hero.description}</p>
         
         <div className="hero-ctas">
-          <a href="#projects" className="cta-btn primary">View Projects</a>
-          <a href="#contact" className="cta-btn ghost">Get in Touch</a>
-        </div>
-
-        <div className="hero-socials">
-          <a href="https://github.com/Techietal" target="_blank" rel="noreferrer"><i className="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/lohith-silaparasetti-232166260/" target="_blank" rel="noreferrer"><i className="fab fa-linkedin"></i></a>
-          <a href="mailto:lohith.its@gmail.com"><i className="fas fa-envelope"></i></a>
+          <a href={hero.primaryCta?.href || '#projects'} className="cta-btn primary">
+            {hero.primaryCta?.label || 'View Projects'}
+          </a>
+          <a href={hero.secondaryCta?.href || '#contact'} className="cta-btn ghost">
+            {hero.secondaryCta?.label || 'Get in Touch'}
+          </a>
         </div>
       </div>
     </section>

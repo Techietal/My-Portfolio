@@ -7,16 +7,17 @@
   display: flex;
   align-items: center;
   z-index: 1000;
-  transition: all 0.4s ease;
+  transition: height 0.3s ease, background 0.3s ease, border-color 0.3s ease;
   background: transparent;
+  border-bottom: 1px solid transparent;
 }
 
 .navbar.scrolled {
-  height: 70px;
-  background: rgba(5, 5, 16, 0.7);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border-bottom: 1px solid var(--glass-border);
+  height: 64px;
+  background: rgba(13, 17, 23, 0.96);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px);
 }
 
 .nav-content {
@@ -28,9 +29,10 @@
 
 .logo {
   font-family: var(--font-heading);
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0;
 }
 
 .logo span {
@@ -39,36 +41,71 @@
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 2.5rem;
 }
 
 .nav-links a {
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-secondary);
+  color: var(--muted);
   position: relative;
+  padding-bottom: 4px;
 }
 
 .nav-links a:hover {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .nav-links a::after {
   content: '';
   position: absolute;
-  bottom: -5px;
+  bottom: 0;
   left: 0;
   width: 0;
-  height: 2px;
+  height: 1px;
   background: var(--accent);
   transition: width 0.3s ease;
 }
 
 .nav-links a:hover::after {
   width: 100%;
+}
+
+.nav-socials {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: -0.75rem;
+}
+
+.nav-links .nav-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  padding-bottom: 0;
+  font-size: 1rem;
+  color: var(--muted);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-control);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(240, 246, 252, 0.08);
+}
+
+.nav-links .nav-social-link::after {
+  display: none;
+}
+
+.nav-links .nav-social-link:hover {
+  color: var(--accent);
+  background: rgba(88, 166, 255, 0.16);
+  border-color: var(--accent);
+  transform: translateY(-1px);
 }
 
 /* Hamburger */
@@ -87,15 +124,36 @@
 
 .hamburger span {
   width: 30px;
-  height: 2px;
-  background: var(--text-primary);
-  border-radius: 10px;
+  height: 1.5px;
+  background: var(--ink);
+  border-radius: 0;
   transition: all 0.3s linear;
-  position: relative;
   transform-origin: 1px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 1.75rem;
+  }
+
+  .nav-socials {
+    gap: 0.75rem;
+    margin-left: -0.35rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    height: 72px;
+    background: rgba(13, 17, 23, 0.96);
+    border-bottom: 1px solid var(--hairline);
+    backdrop-filter: blur(14px);
+  }
+
+  .navbar.scrolled {
+    height: 64px;
+  }
+
   .hamburger {
     display: flex;
   }
@@ -104,21 +162,47 @@
     position: fixed;
     top: 0;
     right: -100%;
-    width: 80%;
-    height: 100vh;
-    background: rgba(5, 5, 16, 0.95);
-    backdrop-filter: blur(20px);
+    width: min(86vw, 360px);
+    height: 100dvh;
+    background: var(--bg);
+    border-left: 1px solid var(--hairline);
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 6rem 2rem 2rem;
+    gap: 1.75rem;
     transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -24px 0 48px rgba(0, 0, 0, 0.32);
+  }
+
+  .nav-socials {
+    gap: 1.25rem;
+    margin-left: 0;
+  }
+
+  .nav-links .nav-social-link {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 1.15rem;
   }
 
   .nav-links.open {
     right: 0;
   }
 
+  .nav-links a {
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
   .hamburger.active span:nth-child(1) { transform: rotate(45deg); }
   .hamburger.active span:nth-child(2) { opacity: 0; }
   .hamburger.active span:nth-child(3) { transform: rotate(-45deg); }
+}
+
+@media (max-width: 420px) {
+  .nav-links {
+    width: 100%;
+    padding: 5.5rem 1.5rem 2rem;
+  }
 }

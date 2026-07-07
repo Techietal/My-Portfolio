@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "supabase:seed-sql": "node scripts/printSupabaseSeedSql.js",
     "preview": "vite preview"
   },
   "dependencies": {
