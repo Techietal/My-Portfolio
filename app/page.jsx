@@ -11,7 +11,7 @@ import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-export const revalidate = 3600;
+export const revalidate = 10;
 
 export default async function Home() {
   const content = await getPortfolioContent();
