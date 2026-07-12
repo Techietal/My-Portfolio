@@ -6,7 +6,7 @@ const isDevelopment = process.env.NODE_ENV === 'development';
 const contentClient = isDevelopment ? client.withConfig({ useCdn: false }) : client;
 const contentFetchOptions = isDevelopment
   ? { cache: 'no-store' }
-  : { next: { revalidate: 3600, tags: ['portfolio'] } };
+  : { next: { revalidate: 10, tags: ['portfolio'] } };
 
 export const PORTFOLIO_QUERY = defineQuery(/* groq */ `
 {
