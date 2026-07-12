@@ -1,20 +1,17 @@
 // This mirrors the content that used to be hardcoded inside each component.
 // It is the local fallback when Supabase is not configured or a remote fetch fails.
-
 export const defaultContent = {
   settings: {
-    siteTitle: 'Silaparasetti Lohith | AI/ML Engineer',
-    metaDescription: 'Portfolio of Silaparasetti Lohith, an AI/ML Engineer specializing in Agentic Systems and Published Researcher.',
-    ogTitle: 'Silaparasetti Lohith | AI/ML Engineer',
-    ogDescription: 'Specializing in AI/ML, Agentic Systems, and Published Research in Nature Portfolio & IEEE.',
-    twitterTitle: 'Silaparasetti Lohith | AI/ML Engineer',
-    twitterDescription: 'Specializing in AI/ML, Agentic Systems, and Published Research.',
-
+    siteTitle: 'Silaparasetti Lohith | AI/ML Engineer & Published Researcher',
+    metaDescription: 'Silaparasetti Lohith is an AI/ML Engineer specializing in agentic systems and multi-agent pipelines. ICPC Rank 71, published in Nature Portfolio (Scientific Reports) and IEEE.',
+    ogTitle: 'Silaparasetti Lohith | AI/ML Engineer & Published Researcher',
+    ogDescription: 'AI/ML Engineer specializing in agentic systems. ICPC Rank 71 · Published in Nature Portfolio & IEEE.',
+    twitterTitle: 'Silaparasetti Lohith | AI/ML Engineer & Published Researcher',
+    twitterDescription: 'AI/ML Engineer specializing in agentic systems. ICPC Rank 71 · Published in Nature Portfolio & IEEE.',
     logo: {
       text: 'SL',
       accent: '.',
     },
-
     navLinks: [
       { label: 'About', href: '#about' },
       { label: 'Experience', href: '#experience' },
@@ -22,7 +19,6 @@ export const defaultContent = {
       { label: 'Skills', href: '#skills' },
       { label: 'Contact', href: '#contact' },
     ],
-
     socialLinks: [
       {
         label: 'GitHub',
@@ -46,7 +42,6 @@ export const defaultContent = {
         showInFooter: true,
       },
     ],
-
     sectionTitles: {
       about: 'About Me',
       experience: 'Experience',
@@ -56,9 +51,10 @@ export const defaultContent = {
       achievements: 'Achievements',
       contact: 'Get In Touch',
     },
-
     hero: {
       eyebrow: 'Silaparasetti Lohith',
+      tagline: 'AI/ML Engineer · Published Researcher',
+      badges: ['Nature Portfolio', 'IEEE Published', 'ICPC Rank 71', '10+ AI Agents'],
       rolePrefix: "I'm",
       useRoleArticle: true,
       roles: ['AI/ML Engineer', 'Agentic Systems Builder', 'Competitive Programmer'],
@@ -66,7 +62,6 @@ export const defaultContent = {
       primaryCta: { label: 'View Projects', href: '#projects' },
       secondaryCta: { label: 'Get in Touch', href: '#contact' },
     },
-
     about: {
       body: [
         {
@@ -97,12 +92,10 @@ export const defaultContent = {
         },
       ],
     },
-
     publicationCard: {
       readMoreLabel: 'Read Paper',
       readMoreIconClass: 'fas fa-arrow-right',
     },
-
     contact: {
       headline: "Let's build something remarkable",
       subtitle: 'Currently open to new opportunities and collaborations in AI/ML.',
@@ -118,12 +111,10 @@ export const defaultContent = {
         iconClass: 'fas fa-paper-plane',
       },
     },
-
     footer: {
       copyrightTemplate: '© {year} Silaparasetti Lohith. All rights reserved.',
     },
   },
-
   projects: [
     {
       title: 'Project Pulse',
@@ -148,7 +139,6 @@ export const defaultContent = {
       tags: ['XGBoost', 'SVM', 'Random Forest', 'Scikit-Learn']
     }
   ],
-
   experiences: [
     {
       company: 'MAQ Software',
@@ -184,7 +174,6 @@ export const defaultContent = {
       tags: ['Cloud Computing', 'Scheduling', 'DVFS']
     }
   ],
-
   skillGroups: [
     {
       category: 'Programming Languages',
@@ -212,14 +201,12 @@ export const defaultContent = {
       items: ['Git', 'Docker', 'AWS', 'Azure', 'Microsoft Copilot Studio', 'SAP', 'LlamaIndex']
     }
   ],
-
   achievements: [
     { title: 'ICPC Rank 71', subtitle: 'Kanpur Regionals 2025', icon: 'fa-trophy', color: 'var(--accent)' },
     { title: '4★ CodeChef', subtitle: 'Max Rating 1817', icon: 'fa-star', color: 'var(--ink)' },
     { title: 'Pupil Codeforces', subtitle: 'Max Rating 1325', icon: 'fa-bolt', color: 'var(--accent)' },
     { title: '500+ Problems', subtitle: 'Competitive Platforms', icon: 'fa-check-double', color: 'var(--ink)' }
   ],
-
   publications: [
     {
       title: 'Energy-constrained workflow scheduling for DVFS-enabled heterogeneous systems in cloud computing environments',
@@ -238,7 +225,6 @@ export const defaultContent = {
       link: 'https://ieeexplore.ieee.org/abstract/document/11115677'
     }
   ],
-
   stats: [
     { value: '2', label: 'Publications' },
     { value: '500+', label: 'Problems Solved' },

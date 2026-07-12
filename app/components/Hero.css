@@ -1,0 +1,238 @@
+/* ── Blueprint grid — hero background only ────────────────── */
+.hero {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  padding: 5rem 0 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grid overlay — fixed-position so it doesn't scroll */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(oklch(0.78 0.17 145 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.78 0.17 145 / 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  /* Radial mask: bright center, fade to transparent at edges */
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 42%, black 30%, transparent 100%);
+  mask-image:         radial-gradient(ellipse 70% 65% at 50% 42%, black 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Tagline above name */
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Full name — large static h1 */
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+/* Given name portion highlighted in signal green */
+.hero-name-given {
+  display: block;
+  color: var(--signal);
+}
+
+/* Terminal-style role typing line */
+.hero-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  display: grid;
+  margin-bottom: 1.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  min-height: 1.9rem;
+  color: var(--ink-2);
+  letter-spacing: 0;
+  overflow: visible;
+}
+
+.hero-title-live,
+.hero-title-measure {
+  grid-area: 1 / 1;
+}
+
+.hero-title-live {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title-measure {
+  display: grid;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-title-measure-line {
+  grid-area: 1 / 1;
+}
+
+.role-text {
+  font-style: normal;
+  color: inherit;
+  font-weight: 400;
+}
+
+.hero-terminal-prompt {
+  color: var(--signal);
+  margin-right: 0.75rem;
+  font-weight: 500;
+}
+
+.cursor {
+  color: var(--signal);
+  animation: blink 0.9s infinite;
+  font-weight: 300;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Badge pills */
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-control);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+/* Description */
+.hero-description {
+  max-width: 620px;
+  margin: 0 0 2.5rem;
+  font-size: 1.1rem;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+/* CTAs */
+.hero-ctas {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: flex-start;
+}
+
+.cta-btn {
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  transition: color 0.22s var(--ease-out),
+              border-color 0.22s var(--ease-out),
+              transform 0.22s var(--ease-out),
+              background 0.22s var(--ease-out);
+}
+
+.cta-btn.primary {
+  background: var(--signal);
+  color: oklch(0.19 0.022 160);
+  border-color: var(--signal);
+  font-weight: 600;
+}
+
+.cta-btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-2);
+}
+
+.cta-btn.primary:hover {
+  background: var(--signal-2);
+  border-color: var(--signal-2);
+  transform: translateY(-2px);
+}
+
+.cta-btn.ghost:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: auto;
+    padding: 7rem 0 3.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 6.5rem 0 3rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+  }
+  .hero-description {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    width: min(100%, 320px);
+  }
+  .cta-btn {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 6rem 0 2.5rem;
+  }
+  .hero-title {
+    min-height: 2.2rem;
+  }
+}

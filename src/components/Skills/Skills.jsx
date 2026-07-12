@@ -11,10 +11,14 @@ const Skills = ({
   return (
     <section id="skills" className={`skills reveal ${isVisible ? 'is-visible' : ''}`} ref={ref}>
       <div className="container">
-        <h2 className="section-title">{title}</h2>
+        <div className="section-header">
+          <span className="section-num">05</span>
+          <h2 className="section-title">{title}</h2>
+          <span className="section-note">// Stack</span>
+        </div>
         <div className="skills-grid">
           {skillGroups.map((group, i) => (
-            <div key={i} className="glass-card skill-card">
+            <div key={i} className="skill-card">
               <div className="skill-header">
                 <i className={`fas ${group.icon}`}></i>
                 <h3>{group.category}</h3>

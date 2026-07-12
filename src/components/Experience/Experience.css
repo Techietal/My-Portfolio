@@ -16,12 +16,12 @@
   top: 8px;
   width: 1px;
   height: calc(100% - 8px);
-  background: var(--rule);
+  background: var(--line);
 }
 
 .timeline-item {
   position: relative;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .timeline-item:last-child {
@@ -32,14 +32,23 @@
   position: absolute;
   left: -54px;
   top: 34px;
-  width: 9px;
-  height: 9px;
-  background: var(--accent);
+  width: 8px;
+  height: 8px;
+  background: var(--signal);
   border-radius: 50%;
 }
 
+/* Experience card — flat bordered panel */
 .experience-card {
   padding: 2.5rem;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  transition: border-color 0.22s var(--ease-out);
+}
+
+.experience-card:hover {
+  border-color: var(--line-2);
 }
 
 .experience-header {
@@ -59,22 +68,20 @@
 }
 
 .experience-header span {
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  font-style: italic;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
 }
 
 .experience-card h4 {
-  color: var(--accent);
-  font-size: 1rem;
+  color: var(--signal);
+  font-size: 0.9rem;
   margin-bottom: 1.5rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: none;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: 0.04em;
 }
 
 .experience-bullets {
@@ -83,11 +90,11 @@
 }
 
 .experience-bullets li {
-  color: var(--muted);
+  color: var(--ink-2);
   margin-bottom: 0.65rem;
   list-style-type: disc;
-  font-size: 0.98rem;
-  line-height: 1.6;
+  font-size: 0.96rem;
+  line-height: 1.65;
 }
 
 .experience-tags {
@@ -96,48 +103,11 @@
   flex-wrap: wrap;
 }
 
-.tag {
-  background: var(--glass-bg);
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-control);
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--muted);
-  border: 1px solid var(--glass-border);
-  position: relative;
-  overflow: hidden;
-  backdrop-filter: blur(12px) saturate(145%);
-  -webkit-backdrop-filter: blur(12px) saturate(145%);
-  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-}
-
-.tag::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--gloss);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.tag:hover {
-  background: rgba(88, 166, 255, 0.16);
-  border-color: var(--accent);
-  color: var(--ink);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 22px rgba(31, 111, 235, 0.16);
-}
-
-.tag:hover::before {
-  opacity: 1;
-}
-
+/* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .experience {
     padding: 64px 0;
   }
-
   .experience-card {
     padding: 2rem;
   }
@@ -159,7 +129,6 @@
   .experience-card {
     padding: 1.75rem;
   }
-
   .experience-header {
     flex-direction: column;
     align-items: flex-start;
@@ -171,34 +140,23 @@
   .experience {
     padding: 44px 0;
   }
-
   .timeline {
     padding-left: 18px;
   }
-
   .timeline-dot {
     left: -22px;
     top: 28px;
   }
-
   .experience-card {
     padding: 1.35rem;
   }
-
   .experience-header h3 {
     font-size: 1.15rem;
   }
-
   .experience-bullets {
     padding-left: 1rem;
   }
-
   .experience-bullets li {
     font-size: 0.92rem;
-  }
-
-  .tag {
-    padding: 0.32rem 0.65rem;
-    font-size: 0.72rem;
   }
 }

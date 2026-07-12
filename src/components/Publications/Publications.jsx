@@ -14,10 +14,14 @@ const Publications = ({
   return (
     <section id="publications" className={`publications reveal ${isVisible ? 'is-visible' : ''}`} ref={ref}>
       <div className="container">
-        <h2 className="section-title">{title}</h2>
+        <div className="section-header">
+          <span className="section-num">04</span>
+          <h2 className="section-title">{title}</h2>
+          <span className="section-note">// Research</span>
+        </div>
         <div className="publications-stack">
           {publications.map((pub, i) => (
-            <div key={i} className="glass-card publication-card">
+            <div key={i} className="publication-card">
               <div className="pub-meta">
                 <span className={`pub-badge ${pub.badgeClass}`}>{pub.badge}</span>
                 <span className="pub-year">{pub.year}</span>

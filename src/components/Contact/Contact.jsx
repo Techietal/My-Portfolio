@@ -11,11 +11,15 @@ const Contact = ({ settings = defaultContent.settings }) => {
   return (
     <section id="contact" className={`contact reveal ${isVisible ? 'is-visible' : ''}`} ref={ref}>
       <div className="container">
-        <h2 className="section-title">{title}</h2>
-        <div className="glass-card contact-card">
+        <div className="section-header">
+          <span className="section-num">07</span>
+          <h2 className="section-title">{title}</h2>
+          <span className="section-note">// Connect</span>
+        </div>
+        <div className="contact-card">
           <h3>{contact.headline}</h3>
           <p className="contact-subtitle">{contact.subtitle}</p>
-          
+
           <div className="contact-info">
             {contact.items.map((info, i) => (
               <a key={`${info.label}-${info.href}-${i}`} href={info.href} className="contact-item" {...externalLinkProps(info.href)}>

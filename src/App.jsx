@@ -8,6 +8,7 @@ import Skills from './components/Skills/Skills';
 import Achievements from './components/Achievements/Achievements';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
+import BackgroundFX from './components/BackgroundFX/BackgroundFX';
 import { useSiteContent } from './hooks/useSiteContent';
 import { useEffect } from 'react';
 import './index.css';
@@ -43,6 +44,7 @@ function App() {
 
   return (
     <div className="app">
+      <BackgroundFX />
       <Navbar settings={settings} />
       <main>
         <Hero settings={settings} />

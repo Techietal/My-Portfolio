@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://silaparasetti-lohith-portfolio.vercel.app/sitemap.xml

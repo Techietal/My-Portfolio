@@ -1,0 +1,162 @@
+/* ── THE PAPER BAND — contrast punctuation ─────────────── */
+.publications {
+  padding: 80px 0;
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+/* Override section header text for light background */
+.publications .section-num {
+  color: var(--signal-2);
+}
+
+.publications .section-title {
+  color: var(--paper-ink);
+}
+
+.publications .section-note {
+  color: oklch(0.45 0.014 154);
+}
+
+.publications .section-header {
+  border-bottom-color: oklch(0.82 0.012 150);
+}
+
+/* Cards stack */
+.publications-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.5rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.publication-card {
+  padding: 2.25rem 2.5rem;
+  background: oklch(0.98 0.006 150);
+  border: 1px solid oklch(0.82 0.012 150);
+  border-radius: var(--radius-card);
+  transition: border-color 0.22s var(--ease-out);
+}
+
+.publication-card:hover {
+  border-color: oklch(0.68 0.016 146);
+}
+
+.pub-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+/* Badges */
+.pub-badge {
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+
+.pub-badge.nature {
+  background: oklch(0.92 0.05 145 / 0.35);
+  color: oklch(0.38 0.14 145);
+  border-color: oklch(0.55 0.14 145);
+}
+
+.pub-badge.ieee {
+  background: oklch(0.88 0.04 260 / 0.2);
+  color: oklch(0.38 0.10 260);
+  border-color: oklch(0.55 0.10 260);
+}
+
+.pub-year {
+  color: oklch(0.5 0.014 154);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.pub-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  color: var(--paper-ink);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.pub-venue {
+  color: oklch(0.45 0.014 154);
+  margin-bottom: 1.5rem;
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.read-more {
+  color: var(--signal-2);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: gap 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+}
+
+.read-more:hover {
+  gap: 0.85rem;
+  border-bottom-color: var(--signal-2);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .publications {
+    padding: 64px 0;
+  }
+  .publication-card {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .publications {
+    padding: 52px 0;
+  }
+  .publications-stack {
+    grid-template-columns: 1fr;
+  }
+  .pub-meta {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .pub-title {
+    font-size: 1.15rem;
+  }
+  .publication-card {
+    padding: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .publications {
+    padding: 44px 0;
+  }
+  .publications-stack {
+    gap: 1rem;
+  }
+  .publication-card {
+    padding: 1.35rem;
+  }
+  .pub-meta {
+    flex-direction: column;
+  }
+}

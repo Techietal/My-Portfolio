@@ -11,10 +11,14 @@ const Projects = ({
   return (
     <section id="projects" className={`projects reveal ${isVisible ? 'is-visible' : ''}`} ref={ref}>
       <div className="container">
-        <h2 className="section-title">{title}</h2>
+        <div className="section-header">
+          <span className="section-num">03</span>
+          <h2 className="section-title">{title}</h2>
+          <span className="section-note">// Build</span>
+        </div>
         <div className="projects-grid">
           {projects.map((proj, i) => (
-            <div key={i} className="glass-card project-card">
+            <div key={i} className="project-card">
               <div className="project-icon">
                 <i className={`fas ${proj.icon}`}></i>
               </div>

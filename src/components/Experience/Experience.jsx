@@ -11,12 +11,16 @@ const Experience = ({
   return (
     <section id="experience" className={`experience reveal ${isVisible ? 'is-visible' : ''}`} ref={ref}>
       <div className="container">
-        <h2 className="section-title">{title}</h2>
+        <div className="section-header">
+          <span className="section-num">02</span>
+          <h2 className="section-title">{title}</h2>
+          <span className="section-note">// Work</span>
+        </div>
         <div className="timeline">
           {experiences.map((exp, i) => (
             <div key={i} className="timeline-item">
               <div className="timeline-dot"></div>
-              <div className="glass-card experience-card">
+              <div className="experience-card">
                 <div className="experience-header">
                   <h3>{exp.role}</h3>
                   <span>{exp.period}</span>

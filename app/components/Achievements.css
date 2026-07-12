@@ -1,0 +1,102 @@
+.achievements {
+  padding: 80px 0;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+/* Achievement card — bordered panel cell */
+.achievement-card {
+  padding: 2.5rem 2rem;
+  text-align: left;
+  background: var(--s1);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: background 0.22s var(--ease-out);
+}
+
+.achievement-card:hover {
+  background: oklch(0.26 0.026 160);
+}
+
+.achievement-card:last-child {
+  border-right: none;
+}
+
+.achievement-card i {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.achievement-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.achievement-card p {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .achievements {
+    padding: 64px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .achievements {
+    padding: 52px 0;
+  }
+  .achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .achievement-card:nth-child(2n) {
+    border-right: none;
+  }
+  .achievement-card:nth-child(2n-1):not(:last-child) {
+    border-right: 1px solid var(--line);
+  }
+  .achievement-card {
+    border-bottom: 1px solid var(--line);
+    padding: 1.75rem;
+  }
+  .achievement-card:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .achievements {
+    padding: 44px 0;
+  }
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+  .achievement-card {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 1.35rem;
+  }
+  .achievement-card:last-child {
+    border-bottom: none;
+  }
+  .achievement-card h3 {
+    font-size: 1.15rem;
+  }
+}

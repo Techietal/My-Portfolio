@@ -1,0 +1,243 @@
+@import './components/Navbar.css';
+@import './components/Hero.css';
+@import './components/About.css';
+@import './components/Experience.css';
+@import './components/Projects.css';
+@import './components/Publications.css';
+@import './components/Skills.css';
+@import './components/Achievements.css';
+@import './components/Contact.css';
+@import './components/Footer.css';
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Background surfaces */
+  --bg:         oklch(0.19 0.022 160);
+  --s1:         oklch(0.23 0.024 160);
+
+  /* Text */
+  --ink:        oklch(0.95 0.008 150);
+  --ink-2:      oklch(0.78 0.012 152);
+  --ink-3:      oklch(0.62 0.014 154);
+
+  /* Borders */
+  --line:       oklch(0.31 0.02 160);
+  --line-2:     oklch(0.38 0.022 160);
+
+  /* Accent — keep rare, ~10% of surfaces */
+  --signal:     oklch(0.78 0.17 145);
+  --signal-2:   oklch(0.68 0.16 146);
+
+  /* Paper band (Publications) */
+  --paper:      oklch(0.95 0.01 150);
+  --paper-ink:  oklch(0.22 0.02 160);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Space Grotesk', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Menlo', monospace;
+
+  /* Legacy aliases used by some components */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+
+  /* Radii */
+  --radius-card:    4px;
+  --radius-control: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   RESET & GLOBAL
+   ============================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar        { width: 8px; }
+::-webkit-scrollbar-track  { background: var(--bg); }
+::-webkit-scrollbar-thumb  {
+  background: var(--line-2);
+  border-radius: var(--radius-control);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.22s var(--ease-out),
+              border-color 0.22s var(--ease-out);
+}
+
+ul { list-style: none; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  width: 100%;
+}
+
+/* ============================================================
+   SECTION HEADER — numbered layout
+   ============================================================ */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--signal);
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.section-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* ============================================================
+   BORDERED PANEL — replaces glassmorphism card
+   ============================================================ */
+.panel {
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+/* Legacy glass-card alias — map to panel */
+.glass-card {
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  transition: border-color 0.22s var(--ease-out),
+              transform 0.22s var(--ease-out);
+}
+
+.glass-card:hover {
+  border-color: var(--line-2);
+}
+
+/* ============================================================
+   TAG CHIP — mono pill
+   ============================================================ */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--ink-3);
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: transparent;
+  letter-spacing: 0.02em;
+  transition: color 0.2s var(--ease-out),
+              border-color 0.2s var(--ease-out);
+}
+
+.tag:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-out),
+              transform 0.55s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .container { padding: 0 2rem; }
+  .section-title { font-size: 2.6rem; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 1.5rem; }
+  .section-title { font-size: 2rem; }
+  .section-note { display: none; }
+}
+
+@media (max-width: 480px) {
+  html { scroll-padding-top: 72px; }
+  .container { padding: 0 1rem; }
+  .section-title { font-size: 1.8rem; }
+}

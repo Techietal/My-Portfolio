@@ -15,7 +15,11 @@ const About = ({
   return (
     <section id="about" className={`about reveal ${isVisible ? 'is-visible' : ''}`} ref={ref}>
       <div className="container">
-        <h2 className="section-title">{title}</h2>
+        <div className="section-header">
+          <span className="section-num">01</span>
+          <h2 className="section-title">{title}</h2>
+          <span className="section-note">// Background</span>
+        </div>
         <div className="about-grid">
           <div className="about-portrait">
             <img src={portrait} alt={settings.hero?.eyebrow || 'Silaparasetti Lohith'} />

@@ -1,0 +1,16 @@
+{
+    "name": "Silaparasetti Lohith",
+    "short_name": "Lohith",
+    "description": "AI/ML Engineer & Published Researcher",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0d2118",
+    "theme_color": "#0d2118",
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}
